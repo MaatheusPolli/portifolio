@@ -1,4 +1,4 @@
-name: Atualizar projetos e publicar
+﻿name: Atualizar projetos e publicar
 
 on:
   push:
@@ -23,11 +23,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 20
-      - name: Gerar projects.json a partir dos repos públicos
+      - name: Gerar projects.json a partir dos repos pÃºblicos
         run: node scripts/build-projects.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
